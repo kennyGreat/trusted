@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Trusted</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trusted — Execute real estate transactions safely</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
     <style>
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #0b1120;
+            background-color: #f8fafc;
             color: #0f172a;
             -webkit-tap-highlight-color: transparent;
         }
@@ -29,152 +29,201 @@
         .pulse-emerald { animation: pulseGlow 2.2s infinite; }
     </style>
 </head>
-<body class="min-h-screen flex justify-center items-start sm:py-6">
+<body class="min-h-screen w-full bg-slate-50">
 
-    <!-- App Shell -->
-    <div id="app-root" class="w-full max-w-[480px] bg-slate-50 min-h-screen sm:min-h-[850px] sm:max-h-[900px] sm:rounded-[32px] sm:shadow-2xl sm:border sm:border-slate-800 flex flex-col relative overflow-hidden">
+    <!-- Full-Viewport Edge-to-Edge App Shell -->
+    <div id="app-root" class="w-full min-h-screen bg-slate-50 flex flex-col relative">
 
         <!-- STICKY TOP BAR -->
-        <header class="bg-white border-b border-slate-200/90 px-4 py-3 sticky top-0 z-30">
-            <div class="flex items-center justify-between gap-2">
-                <!-- Brand -->
-                <button onclick="switchTab('discover')" class="flex items-center gap-2 text-left group">
-                    <div class="w-8 h-8 rounded-xl bg-slate-900 flex items-center justify-center shadow-xs group-active:scale-95 transition">
-                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="text-base font-extrabold tracking-tight text-slate-900 block leading-none">Trusted</span>
-                        <span class="text-[10px] font-semibold text-slate-500">Safe property deals</span>
-                    </div>
-                </button>
+        <header class="bg-white border-b border-slate-200/90 sticky top-0 z-30 w-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <!-- Brand -->
+                    <button onclick="switchTab('discover')" class="flex items-center gap-3 text-left group cursor-pointer active:scale-95 transition">
+                        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-900 flex items-center justify-center shadow-xs shrink-0">
+                            <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 block leading-none">Trusted</span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-600 mt-1 block">Execute real estate transactions safely</span>
+                        </div>
+                    </button>
 
-                <!-- 3-Role Switcher Pill -->
-                <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70">
-                    <button id="role-buyer" onclick="setRole('buyer')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold transition">Renter/Buyer</button>
-                    <button id="role-agent" onclick="setRole('agent')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold transition">Agent</button>
-                    <button id="role-owner" onclick="setRole('owner')" class="px-2 py-1 rounded-lg text-[10px] font-extrabold transition">Owner</button>
+                    <!-- Single "Mode" Selector Button + Dropdown -->
+                    <div class="relative">
+                        <button id="mode-menu-btn" onclick="toggleModeMenu(event)" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs sm:text-sm font-extrabold shadow-xs transition cursor-pointer">
+                            <span class="text-slate-400 font-semibold">Mode:</span>
+                            <span id="current-mode-label">Renter / Buyer</span>
+                            <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div id="mode-dropdown" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-slate-200 p-2 z-50 space-y-1">
+                            <button onclick="setRole('buyer')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-100 active:scale-98 transition flex items-start gap-2.5 cursor-pointer">
+                                <span class="text-base mt-0.5">🏠</span>
+                                <div>
+                                    <p class="text-sm font-extrabold text-slate-900">Renter / Buyer Mode</p>
+                                    <p class="text-xs text-slate-500">Browse, verify, inspect & pay via escrow</p>
+                                </div>
+                            </button>
+                            <button onclick="setRole('agent')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-100 active:scale-98 transition flex items-start gap-2.5 cursor-pointer">
+                                <span class="text-base mt-0.5">💼</span>
+                                <div>
+                                    <p class="text-sm font-extrabold text-slate-900">Agent Mode</p>
+                                    <p class="text-xs text-slate-500">Protect commissions, manage leads & list</p>
+                                </div>
+                            </button>
+                            <button onclick="setRole('owner')" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-100 active:scale-98 transition flex items-start gap-2.5 cursor-pointer">
+                                <span class="text-base mt-0.5">🔑</span>
+                                <div>
+                                    <p class="text-sm font-extrabold text-slate-900">Property Owner Mode</p>
+                                    <p class="text-xs text-slate-500">Issue VX codes, review offers & settle rent</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Live Trust & Protected Pipeline Strip -->
-            <div id="pipeline-banner" class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                <!-- Populated dynamically -->
+                <!-- Live Trust & Protected Pipeline Strip -->
+                <div id="pipeline-banner" class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                    <!-- Populated dynamically -->
+                </div>
             </div>
         </header>
 
-        <!-- MAIN SCROLLABLE CONTENT -->
-        <main id="main-view" class="flex-1 overflow-y-auto no-scrollbar pb-24">
+        <!-- MAIN FLUID CONTENT -->
+        <main id="main-view" class="flex-1 w-full max-w-7xl mx-auto pb-28">
             <!-- Rendered by JS -->
         </main>
 
         <!-- BOTTOM 4-TAB NAVIGATION -->
-        <nav class="bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-2 grid grid-cols-4 gap-1 sticky bottom-0 z-30">
-            <button id="tab-discover" onclick="switchTab('discover')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-                <span class="text-[10px] font-extrabold">Discover</span>
-            </button>
-            <button id="tab-dealroom" onclick="switchTab('dealroom')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition relative">
-                <span id="deal-badge" class="hidden absolute top-1 right-4 w-2 h-2 rounded-full bg-amber-500"></span>
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
-                <span class="text-[10px] font-extrabold">Deal Room</span>
-            </button>
-            <button id="tab-verify" onclick="switchTab('verify')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition relative">
-                <span id="verify-badge" class="absolute top-1 right-4 px-1 rounded-full bg-rose-500 text-white text-[8px] font-extrabold">3</span>
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
-                <span class="text-[10px] font-extrabold">Verify</span>
-            </button>
-            <button id="tab-wallet" onclick="switchTab('wallet')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
-                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3"/></svg>
-                <span class="text-[10px] font-extrabold">Trust Wallet</span>
-            </button>
+        <nav class="bg-white/95 backdrop-blur-md border-t border-slate-200 sticky bottom-0 z-30 w-full">
+            <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5 grid grid-cols-4 gap-2">
+                <button id="tab-discover" onclick="switchTab('discover')" class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 rounded-2xl transition cursor-pointer active:scale-95">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                    <span id="nav-label-discover" class="text-xs sm:text-sm font-extrabold">Discover</span>
+                </button>
+                <button id="tab-dealroom" onclick="switchTab('dealroom')" class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 rounded-2xl transition relative cursor-pointer active:scale-95">
+                    <span id="deal-badge" class="hidden absolute top-1.5 right-4 sm:right-6 w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                    <span id="nav-label-dealroom" class="text-xs sm:text-sm font-extrabold">Deal Room</span>
+                </button>
+                <button id="tab-verify" onclick="switchTab('verify')" class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 rounded-2xl transition relative cursor-pointer active:scale-95">
+                    <span id="verify-badge" class="absolute top-1 right-3 sm:right-4 px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[11px] font-extrabold leading-none">3</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
+                    <span id="nav-label-verify" class="text-xs sm:text-sm font-extrabold">Verify</span>
+                </button>
+                <button id="tab-wallet" onclick="switchTab('wallet')" class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 rounded-2xl transition cursor-pointer active:scale-95">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3"/></svg>
+                    <span id="nav-label-wallet" class="text-xs sm:text-sm font-extrabold">Wallet</span>
+                </button>
+            </div>
         </nav>
 
         <!-- MODAL / DRAWER OVERLAY -->
         <div id="modal-overlay" onclick="if(event.target.id==='modal-overlay') closeModal()" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div id="modal-box" onclick="event.stopPropagation()" class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto no-scrollbar shadow-2xl animate-slide-up p-5">
+            <div id="modal-box" onclick="event.stopPropagation()" class="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto no-scrollbar shadow-2xl animate-slide-up p-5 sm:p-6">
                 <!-- Modal Content -->
             </div>
         </div>
 
         <!-- TOAST NOTIFICATIONS -->
-        <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 w-[92%] max-w-[440px] z-50 pointer-events-none flex flex-col gap-2"></div>
+        <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 w-[92%] max-w-[460px] z-50 pointer-events-none flex flex-col gap-2"></div>
     </div>
 
     <script>
-        const STORAGE_KEY = 'trusted_vortexedge_v2';
+        const STORAGE_KEY = 'trusted_property_desk_v4';
+        let activeVerifyId = null;
+        let postMediaCount = 0;
 
-        const DEFAULT_STATE = {
-            role: 'buyer', // 'buyer' | 'agent' | 'owner'
-            activeTab: 'discover', // 'discover' | 'dealroom' | 'verify' | 'wallet'
-            discoverFilter: 'all', // 'all' | 'verified' | 'prices'
-            dealRoomSubTab: 'active', // 'active' | 'offers'
+        const defaultState = {
+            role: 'buyer',
+            activeTab: 'discover',
+            discoverFilter: 'all',
+            dealRoomSubTab: 'active',
             userVerified: false,
             userProfile: {
                 name: 'Musa Danjuma',
-                phone: '+234 803 555 0192',
-                agency: 'Danjuma Realty Partners (CAC-RC 184920)',
-                trustScore: 96,
-                tier: 'Business Verified'
+                tier: 'Identity & Business Verified',
+                trustScore: 96
             },
             wallet: {
                 heldUntilSettlement: 0,
                 settledLocked: 180000,
                 availableToWithdraw: 0
             },
-            // Active Deal Room Transaction
-            activeDeal: {
-                propertyId: 'PROP-RIGASA-01',
-                propertyTitle: '3-bed bungalow, Rigasa',
-                location: 'Igabi, Kaduna',
-                rentAmount: 1800000,
-                agentFee: 180000,
-                legalFee: 90000,
-                platformFee: 15000,
-                feePayer: 'Tenant (Agreed)',
-                gatePin: '4829',
-                step: 1, // 1: Inspection PIN, 2: Deal Protection Agreement, 3: 48h Reservation & Escrow, 4: Key Handover, 5: Settled
-                inspectionConfirmed: false,
-                agreementSigned: false,
-                escrowFunded: false,
-                handoverConfirmed: false,
-                reservationSeconds: 47 * 3600 + 58 * 60 + 42,
-                auditTrail: [
-                    { time: 'Today, 09:15 AM', event: 'Inspection booked via Trusted Deal Room (#4829)' }
-                ]
-            },
-            // Properties Feed + Verification Packs
             properties: [
                 {
-                    id: 'PROP-RIGASA-01',
+                    id: 'PROP-101',
                     title: '3-bed bungalow, Rigasa',
                     subtitle: 'Igabi · House · 3 bed, 3 bath',
                     intent: 'For rent',
                     price: 1800000,
                     period: '/yr',
                     description: 'Quiet street, water supply, parking for 3 cars.',
-                    mapsQuery: 'Rigasa+Igabi+Kaduna',
+                    mapsQuery: 'Rigasa+Kaduna',
                     verified: false,
                     repRequested: false,
                     authCode: '',
                     agentName: 'Musa Danjuma',
-                    agentTier: 'Business Verified',
-                    missing: [
-                        'Full address',
-                        "Owner's name and ID",
-                        'Agency fee and other charges',
-                        'Availability',
-                        'Inspection details',
-                        'At least 3 photos or videos'
-                    ],
+                    agentTier: 'Identity Verified',
+                    missing: ['Full address', "Owner's name and ID", 'Agency fee and other charges', 'Availability', 'Inspection details', 'At least 3 photos or videos'],
                     details: {
                         address: '',
                         ownerName: '',
                         ownerIdUploaded: false,
                         titleUploaded: true,
                         authorityUploaded: false,
-                        fees: '10% agency fee, 5% legal fee',
+                        fees: '',
+                        availability: '',
+                        inspection: '',
+                        mediaCount: 0
+                    },
+                    confirmationStatus: {
+                        phoneVerified: true,
+                        identityVerified: false,
+                        businessVerified: false,
+                        propertyAuthorityVerified: false,
+                        transactionProtected: false
+                    },
+                    report: {
+                        listerIdentity: 'Not verified',
+                        ownerIdentity: 'Not started',
+                        marketingAuthority: 'Not started',
+                        registrySearch: 'Not required (Rental)',
+                        physicalVerification: 'Not started',
+                        overall: 'Not yet cleared for protected transaction'
+                    },
+                    riskCheck: {
+                        completedDeals: 0,
+                        similarListings: false,
+                        mediaCount: 0,
+                        reports: 0
+                    },
+                    application: null
+                },
+                {
+                    id: 'PROP-102',
+                    title: '4-bed duplex, Barnawa',
+                    subtitle: 'Barnawa GRA · Detached Duplex · 4 bed, 5 bath',
+                    intent: 'For sale',
+                    price: 85000000,
+                    period: '',
+                    description: 'Modern 4-bedroom detached duplex with BQ, paved compound, and C of O ready for registry search.',
+                    mapsQuery: 'Barnawa+GRA+Kaduna',
+                    verified: false,
+                    repRequested: false,
+                    authCode: '',
+                    agentName: 'Musa Danjuma',
+                    agentTier: 'Business Verified',
+                    missing: ['Full address', "Owner's name and ID", 'Title documents', 'Agency fee and other charges', 'Availability', 'Inspection details', 'At least 3 photos or videos'],
+                    details: {
+                        address: '',
+                        ownerName: '',
+                        ownerIdUploaded: false,
+                        titleUploaded: false,
+                        authorityUploaded: false,
+                        fees: '',
                         availability: '',
                         inspection: '',
                         mediaCount: 0
@@ -190,7 +239,7 @@
                         listerIdentity: 'Not verified',
                         ownerIdentity: 'Not started',
                         marketingAuthority: 'Not started',
-                        registrySearch: 'Not required (Rental)',
+                        registrySearch: 'Pending Lands Registry check',
                         physicalVerification: 'Not started',
                         overall: 'Not yet cleared for protected purchase'
                     },
@@ -203,71 +252,14 @@
                     application: null
                 },
                 {
-                    id: 'PROP-BARNAWA-01',
-                    title: '4-bed duplex, Barnawa',
-                    subtitle: 'Barnawa GRA · Detached Duplex · 4 bed, 5 bath',
-                    intent: 'For sale',
-                    price: 85000000,
-                    period: '',
-                    description: 'Modern 4-bedroom detached duplex with BQ, paved compound, and C of O ready for registry search.',
-                    mapsQuery: 'Barnawa+Kaduna',
-                    verified: false,
-                    repRequested: false,
-                    authCode: '',
-                    agentName: 'Musa Danjuma',
-                    agentTier: 'Business Verified',
-                    missing: [
-                        'Full address',
-                        "Owner's name and ID",
-                        'Title documents',
-                        'Agency fee and other charges',
-                        'Availability',
-                        'Inspection details',
-                        'At least 3 photos or videos'
-                    ],
-                    details: {
-                        address: '',
-                        ownerName: '',
-                        ownerIdUploaded: false,
-                        titleUploaded: false,
-                        authorityUploaded: false,
-                        fees: '',
-                        availability: '',
-                        inspection: '',
-                        mediaCount: 0
-                    },
-                    confirmationStatus: {
-                        phoneVerified: true,
-                        identityVerified: true,
-                        businessVerified: true,
-                        propertyAuthorityVerified: false,
-                        transactionProtected: false
-                    },
-                    report: {
-                        listerIdentity: 'Verified (NIN + CAC)',
-                        ownerIdentity: 'Not started',
-                        marketingAuthority: 'Not started',
-                        registrySearch: 'Pending C of O upload',
-                        physicalVerification: 'Not started',
-                        overall: 'Not yet cleared for protected purchase'
-                    },
-                    riskCheck: {
-                        completedDeals: 2,
-                        similarListings: true,
-                        mediaCount: 0,
-                        reports: 0
-                    },
-                    application: null
-                },
-                {
-                    id: 'PROP-SHOP-02',
+                    id: 'PROP-103',
                     title: 'Shop on main road',
                     subtitle: 'Station Road · Commercial Lock-up Shop',
                     intent: 'For rent',
                     price: 900000,
                     period: '/yr',
                     description: 'High-footfall main road commercial shop with prepaid meter and security.',
-                    mapsQuery: 'Kaduna+Central+Market',
+                    mapsQuery: 'Station+Road+Kaduna',
                     verified: true,
                     repRequested: true,
                     authCode: 'VX-7741',
@@ -275,15 +267,15 @@
                     agentTier: 'Business Verified',
                     missing: [],
                     details: {
-                        address: 'Plot 14, Main Station Road, Kaduna',
+                        address: 'Shop 4, Station Road Plaza, Kaduna',
                         ownerName: 'Alhaji Suleiman Bello',
                         ownerIdUploaded: true,
                         titleUploaded: true,
                         authorityUploaded: true,
                         fees: '10% agency fee, 5% legal fee, no caution fee',
-                        availability: 'Vacant — Immediate possession',
-                        inspection: 'Mon–Sat 9am–5pm with Trusted Gate PIN',
-                        mediaCount: 5
+                        availability: 'Vacant & ready immediately',
+                        inspection: 'Mon–Sat 9am–6pm via Trusted Gate PIN',
+                        mediaCount: 6
                     },
                     confirmationStatus: {
                         phoneVerified: true,
@@ -294,8 +286,8 @@
                     },
                     report: {
                         listerIdentity: 'Verified (NIN + CAC)',
-                        ownerIdentity: 'Verified (Owner ID Checked)',
-                        marketingAuthority: 'Verified (Code VX-7741)',
+                        ownerIdentity: 'Verified (Alhaji Suleiman Bello)',
+                        marketingAuthority: 'Verified (VX-7741)',
                         registrySearch: 'Cleared',
                         physicalVerification: 'Verified by Trusted Rep',
                         overall: 'Cleared for protected transaction'
@@ -303,108 +295,105 @@
                     riskCheck: {
                         completedDeals: 4,
                         similarListings: true,
-                        mediaCount: 5,
+                        mediaCount: 6,
                         reports: 0
                     },
                     application: null
                 }
             ],
-            // Incoming Buyer Offers & Commission Protection Records
             incomingOffers: [
                 {
-                    id: 'OFF-101',
-                    propertyId: 'PROP-BARNAWA-01',
+                    id: 'OFF-01',
+                    propertyId: 'PROP-102',
                     propertyTitle: '4-bed duplex, Barnawa',
                     askingPrice: 85000000,
                     buyerName: 'Amina Yusuf',
                     offerAmount: 80000000,
                     note: 'Cash buyer, can pay within 7 days.',
-                    phone: '+234 809 441 8821',
+                    phone: '+234 803 555 0192',
                     phoneUnlocked: false,
                     messagesCount: 0,
-                    introStatus: 'expired', // 'expired' | 'protected'
-                    status: 'pending' // 'pending' | 'accepted'
+                    introStatus: 'expired',
+                    status: 'pending'
                 }
             ],
-            // Owner Authorization Codes
+            priceBenchmarks: [
+                { area: 'Barnawa GRA, Kaduna', type: '4-bed Detached Duplex (Sale)', range: '₦78,000,000 – ₦92,000,000', confidence: 'High (6 escrow deals)' },
+                { area: 'Rigasa / Igabi, Kaduna', type: '3-bed Bungalow (Rent)', range: '₦1,400,000 – ₦1,900,000 /yr', confidence: 'Medium (4 escrow deals)' },
+                { area: 'Station Road, Kaduna', type: 'Main Road Shop (Rent)', range: '₦800,000 – ₦1,200,000 /yr', confidence: 'High (9 escrow deals)' }
+            ],
             authorizations: [
-                {
-                    code: 'VX-8942',
-                    property: '4-bed duplex, Barnawa',
-                    agent: 'Musa Danjuma',
-                    commission: '5% (Seller Paid)',
-                    exclusive: true,
-                    expires: '30 days left',
-                    active: true
-                },
                 {
                     code: 'VX-7741',
                     property: 'Shop on main road',
                     agent: 'Musa Danjuma',
                     commission: '10% (Tenant Paid)',
-                    exclusive: false,
-                    expires: '21 days left',
+                    exclusive: true,
+                    expires: '28 days left',
                     active: true
                 }
             ],
-            priceBenchmarks: [
-                { area: 'Barnawa GRA, Kaduna', type: '4-Bed Duplex (Sale)', range: '₦78M – ₦95M', confidence: 'High · 14 verified deals' },
-                { area: 'Rigasa / Igabi, Kaduna', type: '3-Bed Bungalow (Rent)', range: '₦1.2M – ₦1.8M /yr', confidence: 'Building · 3 verified deals' },
-                { area: 'Main Station Road', type: 'Commercial Shop (Rent)', range: '₦750k – ₦1.1M /yr', confidence: 'Moderate · 6 verified deals' }
-            ]
+            activeDeal: {
+                propertyId: 'PROP-103',
+                propertyTitle: 'Shop on main road',
+                location: 'Station Road, Kaduna',
+                rentAmount: 900000,
+                agentFee: 90000,
+                legalFee: 45000,
+                platformFee: 10000,
+                feePayer: 'Tenant Paid',
+                step: 1,
+                gatePin: '4829',
+                inspectionConfirmed: false,
+                agreementSigned: false,
+                escrowFunded: false,
+                handoverConfirmed: false,
+                reservationSeconds: 47 * 3600 + 58 * 60 + 42,
+                auditTrail: [
+                    { time: 'Today, 07:15 AM', event: 'Owner Authorization Code VX-7741 verified' },
+                    { time: 'Today, 07:30 AM', event: 'Inspection booked · Gate Handshake PIN #4829 issued' }
+                ]
+            }
         };
 
-        let state = loadState();
-        let activeVerifyId = null;
-        let postMediaCount = 0;
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) return { ...DEFAULT_STATE, ...JSON.parse(raw) };
-            } catch (e) {
-                console.warn('Fallback to default state');
-            }
-            return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        }
+        let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(defaultState);
 
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {
-                console.warn('Could not persist state');
-            }
+            } catch (e) {}
         }
 
         function formatNaira(n) {
             return '₦' + Number(n || 0).toLocaleString('en-NG');
         }
 
-        function formatTimer(sec) {
-            const s = Math.max(0, sec);
-            const h = Math.floor(s / 3600);
-            const m = Math.floor((s % 3600) / 60);
-            const r = s % 60;
-            return `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(r).padStart(2, '0')}s`;
+        function formatTimer(secs) {
+            const s = Math.max(0, secs);
+            const h = String(Math.floor(s / 3600)).padStart(2, '0');
+            const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+            const sec = String(s % 60).padStart(2, '0');
+            return `${h}:${m}:${sec}`;
         }
 
         function toast(message, type = 'dark') {
             const box = document.getElementById('toast-container');
-            const el = document.createElement('div');
+            if (!box) return;
             const styles = {
-                dark: 'bg-slate-900 text-white border-slate-700',
-                success: 'bg-emerald-950 text-emerald-50 border-emerald-500/40',
-                warning: 'bg-amber-950 text-amber-50 border-amber-500/40',
-                danger: 'bg-rose-950 text-rose-50 border-rose-500/40'
+                dark: 'bg-slate-900 text-white border-slate-800',
+                success: 'bg-emerald-950 text-emerald-50 border-emerald-800',
+                warning: 'bg-amber-950 text-amber-50 border-amber-800',
+                danger: 'bg-rose-950 text-rose-50 border-rose-800'
             };
             const dots = {
-                dark: 'bg-emerald-400',
+                dark: 'bg-blue-400',
                 success: 'bg-emerald-400',
                 warning: 'bg-amber-400',
                 danger: 'bg-rose-400'
             };
-            el.className = `${styles[type] || styles.dark} border px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-slide-up`;
-            el.innerHTML = `<span class="w-2 h-2 rounded-full ${dots[type] || dots.dark} shrink-0"></span><span>${message}</span>`;
+            const el = document.createElement('div');
+            el.className = `${styles[type] || styles.dark} border px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-semibold animate-slide-up`;
+            el.innerHTML = `<span class="w-2.5 h-2.5 rounded-full ${dots[type] || dots.dark} shrink-0"></span><span>${message}</span>`;
             box.appendChild(el);
             setTimeout(() => {
                 el.style.opacity = '0';
@@ -425,12 +414,27 @@
             return total;
         }
 
+        function toggleModeMenu(e) {
+            if (e) e.stopPropagation();
+            const menu = document.getElementById('mode-dropdown');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', () => {
+            const menu = document.getElementById('mode-dropdown');
+            if (menu && !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+            }
+        });
+
         // Role & Tab Navigation
         function setRole(r) {
             state.role = r;
+            const menu = document.getElementById('mode-dropdown');
+            if (menu) menu.classList.add('hidden');
             saveState();
             renderAll();
-            const labels = { buyer: 'Renter / Buyer Mode', agent: 'Verified Agent Mode', owner: 'Property Owner Mode' };
+            const labels = { buyer: 'Renter / Buyer Mode', agent: 'Agent Mode', owner: 'Property Owner Mode' };
             toast(`Switched to ${labels[r]}`, 'dark');
         }
 
@@ -438,45 +442,69 @@
             state.activeTab = t;
             saveState();
             renderAll();
-            document.getElementById('main-view').scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // Render Header Chrome & Bottom Tabs
         function renderChrome() {
-            ['buyer', 'agent', 'owner'].forEach(r => {
-                const btn = document.getElementById(`role-${r}`);
-                btn.className = state.role === r
-                    ? 'px-2 py-1 rounded-lg text-[10px] font-extrabold bg-slate-900 text-white shadow-2xs transition'
-                    : 'px-2 py-1 rounded-lg text-[10px] font-bold text-slate-500 hover:text-slate-900 transition';
-            });
+            const modeLabels = {
+                buyer: 'Renter / Buyer',
+                agent: 'Agent',
+                owner: 'Property Owner'
+            };
+            const modeLabelEl = document.getElementById('current-mode-label');
+            if (modeLabelEl) modeLabelEl.textContent = modeLabels[state.role] || 'Renter / Buyer';
+
+            // Adapt Bottom Nav Labels to Active Mode
+            const navDiscover = document.getElementById('nav-label-discover');
+            const navDeal = document.getElementById('nav-label-dealroom');
+            const navVerify = document.getElementById('nav-label-verify');
+            const navWallet = document.getElementById('nav-label-wallet');
+
+            if (state.role === 'buyer') {
+                navDiscover.textContent = 'Browse';
+                navDeal.textContent = 'My Deal';
+                navVerify.textContent = 'Verify';
+                navWallet.textContent = 'Escrow';
+            } else if (state.role === 'agent') {
+                navDiscover.textContent = 'Listings';
+                navDeal.textContent = 'Deals & Leads';
+                navVerify.textContent = 'Verify';
+                navWallet.textContent = 'Commission';
+            } else {
+                navDiscover.textContent = 'Properties';
+                navDeal.textContent = 'Offers';
+                navVerify.textContent = 'Auth Codes';
+                navWallet.textContent = 'Payouts';
+            }
 
             // Role-adaptive top strip
             const banner = document.getElementById('pipeline-banner');
             const totalW = getTotalWallet();
             if (state.role === 'buyer') {
                 banner.innerHTML = `
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                        <span class="font-bold text-slate-700">Escrow Wallet: <strong class="text-slate-900">${formatNaira(totalW)}</strong></span>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span class="font-bold text-slate-700">Escrow Balance: <strong class="text-slate-900">${formatNaira(totalW)}</strong></span>
                     </div>
-                    <button onclick="switchTab('wallet')" class="font-extrabold text-emerald-700 hover:underline">+ Top up / Manage →</button>
+                    <button onclick="switchTab('wallet')" class="px-3 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-extrabold text-xs sm:text-sm cursor-pointer active:scale-95 transition">+ Top up Wallet →</button>
                 `;
             } else if (state.role === 'agent') {
                 banner.innerHTML = `
-                    <div class="flex items-center gap-1.5">
-                        <span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-extrabold text-[10px]">Fee Protected</span>
-                        <span class="font-bold text-slate-700">Protected Fee: <strong class="text-emerald-700">${formatNaira(getProtectedPipeline())}</strong></span>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-lg bg-blue-50 text-blue-700 font-extrabold text-xs">Commission Protected</span>
+                        <span class="font-bold text-slate-700">Protected Pipeline: <strong class="text-emerald-700">${formatNaira(getProtectedPipeline())}</strong></span>
                     </div>
-                    <button onclick="openPostListingModal()" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-extrabold text-[10px]">+ Post</button>
+                    <button onclick="openPostListingModal()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm cursor-pointer active:scale-95 transition">+ Post Property</button>
                 `;
             } else {
                 const activeCodes = state.authorizations.filter(a => a.active).length;
                 banner.innerHTML = `
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                        <span class="font-bold text-slate-700">Active Codes: <strong class="text-slate-900">${activeCodes}</strong> · <span class="text-emerald-700">Escrow: ${formatNaira(totalW)}</span></span>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        <span class="font-bold text-slate-700">Active Agent Codes: <strong class="text-slate-900">${activeCodes}</strong> · <span class="text-emerald-700">Escrow: ${formatNaira(totalW)}</span></span>
                     </div>
-                    <button onclick="switchTab('verify')" class="font-extrabold text-amber-700 hover:underline">Manage Codes →</button>
+                    <button onclick="generateNewAuthCode()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm cursor-pointer active:scale-95 transition">+ New VX Code</button>
                 `;
             }
 
@@ -484,8 +512,8 @@
             ['discover', 'dealroom', 'verify', 'wallet'].forEach(t => {
                 const btn = document.getElementById(`tab-${t}`);
                 btn.className = state.activeTab === t
-                    ? 'flex flex-col items-center justify-center py-1.5 rounded-2xl bg-slate-900 text-white shadow-xs transition relative'
-                    : 'flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:bg-slate-100 transition relative';
+                    ? 'flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 rounded-2xl bg-slate-900 text-white shadow-xs transition relative cursor-pointer active:scale-95'
+                    : 'flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 rounded-2xl text-slate-600 hover:bg-slate-100 transition relative cursor-pointer active:scale-95';
             });
 
             const unverifiedCount = state.properties.filter(p => !p.verified).length;
@@ -506,6 +534,64 @@
         }
 
         // ============================================================
+        // ROLE-ADAPTIVE ACTIVITY BANNER (Changes dashboard per mode)
+        // ============================================================
+        function renderModeActivityHero() {
+            if (state.role === 'buyer') {
+                return `
+                    <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                        <div class="space-y-1">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Renter & Buyer Workspace</span>
+                            <h1 class="text-lg sm:text-xl font-extrabold">Inspect safely & hold rent in Escrow</h1>
+                            <p class="text-xs sm:text-sm text-slate-300">Never pay into a personal account. Confirm Gate PIN #${state.activeDeal.gatePin} at viewing and release funds only after getting keys.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 shrink-0">
+                            <button onclick="switchTab('dealroom')" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold cursor-pointer active:scale-95 transition">
+                                Open Active Deal →
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (state.role === 'agent') {
+                return `
+                    <div class="bg-gradient-to-r from-blue-950 to-slate-900 text-white rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                        <div class="space-y-1">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-300">Agent Commission Protection Workspace</span>
+                            <h1 class="text-lg sm:text-xl font-extrabold">Lock client introductions & guaranteed fees</h1>
+                            <p class="text-xs sm:text-sm text-slate-300">Verify Gate PINs at inspections so owners and buyers cannot bypass your earned commission.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 shrink-0">
+                            <button onclick="openPostListingModal()" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 text-xs sm:text-sm font-extrabold cursor-pointer active:scale-95 transition">
+                                + List Property
+                            </button>
+                            <button onclick="state.dealRoomSubTab='offers'; switchTab('dealroom')" class="px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-extrabold cursor-pointer active:scale-95 transition">
+                                View Buyer Leads (${state.incomingOffers.length})
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                return `
+                    <div class="bg-gradient-to-r from-amber-950 to-slate-900 text-white rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                        <div class="space-y-1">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Property Owner Control Center</span>
+                            <h1 class="text-lg sm:text-xl font-extrabold">Control who markets your property</h1>
+                            <p class="text-xs sm:text-sm text-slate-300">Generate 6-digit VX Authorization Codes for trusted agents, revoke access anytime, and receive verified escrow payouts.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 shrink-0">
+                            <button onclick="generateNewAuthCode()" class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold cursor-pointer active:scale-95 transition">
+                                + Issue VX Code
+                            </button>
+                            <button onclick="state.dealRoomSubTab='offers'; switchTab('dealroom')" class="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-extrabold cursor-pointer active:scale-95 transition">
+                                Review Offers (${state.incomingOffers.length})
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // ============================================================
         // TAB 1: DISCOVER (Listings + Trust Passport + Pre-Check + Prices)
         // ============================================================
         function renderDiscoverTab() {
@@ -514,33 +600,134 @@
                 : state.properties;
 
             return `
-                <div class="p-4 space-y-4">
+                <div class="p-4 sm:p-6 lg:p-8 space-y-5">
+                    ${renderModeActivityHero()}
+
                     <!-- Top Action & Filter Pills -->
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5 bg-white p-1 rounded-2xl border border-slate-200 shadow-2xs">
-                            <button onclick="setDiscoverFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${
-                                state.discoverFilter === 'all' ? 'bg-slate-900 text-white' : 'text-slate-600'
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-2xs">
+                            <button onclick="setDiscoverFilter('all')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer active:scale-95 ${
+                                state.discoverFilter === 'all' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
                             }">All (${state.properties.length})</button>
-                            <button onclick="setDiscoverFilter('verified')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${
-                                state.discoverFilter === 'verified' ? 'bg-emerald-600 text-white' : 'text-slate-600'
+                            <button onclick="setDiscoverFilter('verified')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer active:scale-95 ${
+                                state.discoverFilter === 'verified' ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:bg-slate-100'
                             }">✓ Verified</button>
-                            <button onclick="setDiscoverFilter('prices')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${
-                                state.discoverFilter === 'prices' ? 'bg-blue-600 text-white' : 'text-slate-600'
+                            <button onclick="setDiscoverFilter('prices')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer active:scale-95 ${
+                                state.discoverFilter === 'prices' ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-slate-100'
                             }">💬 Prices</button>
                         </div>
 
-                        <button onclick="openPostListingModal()" class="px-3 py-2 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-2xs active:scale-95 transition">
-                            + Post
+                        <button onclick="openPostListingModal()" class="px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold shadow-2xs active:scale-95 transition cursor-pointer">
+                            + Post Property
                         </button>
                     </div>
 
                     ${state.discoverFilter === 'prices' ? renderPriceBenchmarksSection() : `
-                        <!-- Property Cards -->
-                        <div class="space-y-4">
+                        <!-- Responsive Multi-Column Property Cards Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                             ${list.map(prop => renderPropertyCard(prop)).join('')}
                         </div>
                     `}
                 </div>
+            `;
+        }
+
+        function renderPropertyCard(prop) {
+            const isVerified = prop.verified;
+            const checksPassed = Math.max(0, 7 - prop.missing.length);
+            const safetyPct = isVerified ? 100 : Math.round((checksPassed / 7) * 100);
+            const isSellerOrAgent = state.role === 'agent' || state.role === 'owner';
+
+            return `
+                <article class="bg-white rounded-3xl p-5 sm:p-6 border ${isVerified ? 'border-emerald-200/90' : 'border-slate-200'} shadow-2xs flex flex-col justify-between gap-4 transition hover:border-slate-300">
+                    <div class="space-y-3.5">
+                        <!-- Top Status Strip -->
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${
+                                prop.intent === 'For sale' ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-700'
+                            }">
+                                ${prop.intent}
+                            </span>
+
+                            <div class="flex items-center gap-1.5">
+                                ${prop.authCode ? `
+                                    <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-mono font-extrabold">
+                                        ${prop.authCode}
+                                    </span>
+                                ` : ''}
+                                ${isVerified ? `
+                                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold flex items-center gap-1">
+                                        ✓ Verified Safe
+                                    </span>
+                                ` : `
+                                    <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
+                                        ${checksPassed}/7 Checks
+                                    </span>
+                                `}
+                            </div>
+                        </div>
+
+                        <!-- Title, Location & Price -->
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${prop.title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">${prop.subtitle}</p>
+                            <div class="mt-2.5 flex items-baseline gap-1.5">
+                                <span class="text-2xl font-extrabold text-slate-900 tracking-tight">${formatNaira(prop.price)}</span>
+                                ${prop.period ? `<span class="text-xs sm:text-sm font-bold text-slate-500">${prop.period}</span>` : ''}
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${prop.description}</p>
+
+                        <!-- Visual Safety Meter -->
+                        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 space-y-2">
+                            <div class="flex items-center justify-between text-xs sm:text-sm">
+                                <span class="font-bold text-slate-700">Safety Check Progress</span>
+                                <span class="font-extrabold ${isVerified ? 'text-emerald-700' : 'text-amber-700'}">${safetyPct}%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="h-full ${isVerified ? 'bg-emerald-500' : 'bg-amber-500'} rounded-full transition-all" style="width: ${safetyPct}%"></div>
+                            </div>
+                            <p class="text-xs ${isVerified ? 'text-emerald-700 font-semibold' : 'text-slate-600'}">
+                                ${isVerified
+                                    ? '✓ Owner ID, authority & physical checks cleared.'
+                                    : '⚠️ Inspect physically before paying. Never transfer to personal accounts.'}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="space-y-2.5 pt-1">
+                        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                            <button onclick="openPassportModal('${prop.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-800 font-extrabold transition text-center cursor-pointer">
+                                🛡️ Trust Passport
+                            </button>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${prop.mapsQuery}" target="_blank" rel="noopener" class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-700 font-bold transition cursor-pointer">
+                                📍 Map ↗
+                            </a>
+                        </div>
+
+                        ${isSellerOrAgent ? `
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openVerifyPackModal('${prop.id}')" class="py-3 px-3 rounded-xl ${
+                                    isVerified ? 'bg-slate-100 hover:bg-slate-200 text-slate-800' : 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+                                } text-xs sm:text-sm font-extrabold transition cursor-pointer active:scale-95">
+                                    ${isVerified ? 'Edit Checks' : 'Complete Checks'}
+                                </button>
+                                <button onclick="openApplyModal('${prop.id}')" class="py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer active:scale-95">
+                                    Preview Deal
+                                </button>
+                            </div>
+                        ` : `
+                            <button onclick="openApplyModal('${prop.id}')" class="w-full py-3.5 px-4 rounded-xl ${
+                                isVerified ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs' : 'bg-slate-900 hover:bg-slate-800 text-white'
+                            } text-xs sm:text-sm font-extrabold transition cursor-pointer active:scale-95">
+                                ${prop.intent === 'For rent' ? 'Book Inspection / Apply' : 'Make Protected Offer'}
+                            </button>
+                        `}
+                    </div>
+                </article>
             `;
         }
 
@@ -552,229 +739,262 @@
 
         function renderPriceBenchmarksSection() {
             return `
-                <div class="space-y-3">
-                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5">
-                        <h2 class="text-xs font-extrabold text-blue-950">💬 Verified Escrow Price Benchmarks</h2>
-                        <p class="text-[11px] text-blue-800 mt-0.5">Actual settled prices recorded in Trusted Deal Rooms — protecting buyers from inflated asking prices.</p>
+                <div class="space-y-4">
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 sm:p-5">
+                        <h2 class="text-sm sm:text-base font-extrabold text-blue-950">💬 Verified Escrow Price Benchmarks</h2>
+                        <p class="text-xs sm:text-sm text-blue-800 mt-1">Actual settled prices recorded in Trusted Deal Rooms — protecting buyers from inflated asking prices.</p>
                     </div>
-                    ${state.priceBenchmarks.map(b => `
-                        <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-2xs space-y-1">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-extrabold text-slate-900">${b.area}</span>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${b.confidence}</span>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        ${state.priceBenchmarks.map(b => `
+                            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-2xs space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-sm font-extrabold text-slate-900">${b.area}</span>
+                                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${b.confidence}</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-500">${b.type}</p>
+                                <p class="text-lg sm:text-xl font-extrabold text-emerald-700">${b.range}</p>
                             </div>
-                            <p class="text-xs text-slate-500">${b.type}</p>
-                            <p class="text-base font-extrabold text-emerald-700">${b.range}</p>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-        }
-
-        function renderPropertyCard(prop) {
-            const totalChecks = 7;
-            const passedChecks = Math.max(0, totalChecks - prop.missing.length);
-            const pct = prop.verified ? 100 : Math.round((passedChecks / totalChecks) * 100);
-
-            const plainNote = prop.verified
-                ? 'Checks passed & covered by Trusted payment protection.'
-                : 'Inspect in person first & pay inside Trusted so your money stays safe.';
-
-            let secondaryAction = '';
-            let primaryAction = '';
-
-            if (state.role === 'buyer') {
-                secondaryAction = `<button onclick="openTrustPassportModal('${prop.id}')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-extrabold transition">🛡️ Trust Passport</button>`;
-                primaryAction = `<button onclick="openApplyModal('${prop.id}')" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-2xs transition">${prop.intent === 'For rent' ? 'Apply to Rent' : 'Make Protected Offer'}</button>`;
-            } else if (state.role === 'agent') {
-                secondaryAction = `<button onclick="openTrustPassportModal('${prop.id}')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-extrabold transition">🛡️ Trust Passport</button>`;
-                primaryAction = prop.verified
-                    ? `<button onclick="openVerifyPackModal('${prop.id}')" class="py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-extrabold transition">View Verification Pack</button>`
-                    : `<button onclick="openVerifyPackModal('${prop.id}')" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">Verify Property</button>`;
-            } else {
-                secondaryAction = `<button onclick="openTrustPassportModal('${prop.id}')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-extrabold transition">🛡️ Trust Passport</button>`;
-                primaryAction = `<button onclick="switchTab('dealroom')" class="py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">Deal & Release</button>`;
-            }
-
-            return `
-                <div class="bg-white rounded-3xl p-4 border ${prop.verified ? 'border-emerald-200' : 'border-slate-200'} shadow-2xs space-y-3">
-                    <!-- Top Status Row -->
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-slate-900 text-white">${prop.intent}</span>
-                            ${prop.authCode ? `<span class="font-mono text-[10px] font-bold px-2 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Auth: ${prop.authCode}</span>` : ''}
-                        </div>
-                        <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full ${
-                            prop.verified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
-                        }">
-                            ${prop.verified ? '✓ Verified' : `${passedChecks} of ${totalChecks} checks done`}
-                        </span>
-                    </div>
-
-                    <!-- Title & Price -->
-                    <div>
-                        <h3 class="text-base font-extrabold text-slate-900">${prop.title}</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">${prop.subtitle}</p>
-                        <p class="text-xl font-extrabold text-slate-900 mt-1.5">
-                            ${formatNaira(prop.price)} <span class="text-xs font-semibold text-slate-500">${prop.period}</span>
-                        </p>
-                    </div>
-
-                    <!-- Visual Safety Meter -->
-                    <div class="bg-slate-50 rounded-2xl p-2.5 border border-slate-100 space-y-1.5">
-                        <div class="flex items-center justify-between text-[11px]">
-                            <span class="font-bold text-slate-700">${prop.verified ? 'Safety check complete' : 'Safety meter'}</span>
-                            <span class="font-extrabold ${prop.verified ? 'text-emerald-700' : 'text-amber-700'}">${pct}%</span>
-                        </div>
-                        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                            <div class="h-full ${prop.verified ? 'bg-emerald-500' : 'bg-amber-500'} transition-all" style="width:${pct}%"></div>
-                        </div>
-                        <p class="text-[11px] text-slate-600 leading-snug">${plainNote}</p>
-                    </div>
-
-                    <!-- Map Link -->
-                    <div class="flex items-center justify-between">
-                        <a href="https://www.google.com/maps/search/?api=1&query=${prop.mapsQuery}" target="_blank" rel="noopener"
-                            class="text-xs font-bold text-blue-600 hover:underline inline-flex items-center gap-1">
-                            <span>📍 See on Google Maps</span>
-                            <span>↗</span>
-                        </a>
-                        ${!prop.verified && prop.missing.length > 0 ? `<span class="text-[10px] font-semibold text-slate-400">${prop.missing.length} items left</span>` : ''}
-                    </div>
-
-                    <!-- Role-Tailored Actions -->
-                    <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
-                        ${secondaryAction}
-                        ${primaryAction}
+                        `).join('')}
                     </div>
                 </div>
             `;
         }
 
         // ============================================================
-        // TAB 2: DEAL ROOM (Escrow Stepper + Incoming Buyer Offers)
+        // TAB 2: DEAL ROOM (5-Step Protected Deal + Buyers & Offers)
         // ============================================================
         function renderDealRoomTab() {
             const deal = state.activeDeal;
             const totalEscrow = deal.rentAmount + deal.agentFee + deal.legalFee + deal.platformFee;
+            const steps = [
+                { num: 1, label: 'Inspect' },
+                { num: 2, label: 'Sign Fee' },
+                { num: 3, label: 'Reserve' },
+                { num: 4, label: 'Handover' },
+                { num: 5, label: 'Settled' }
+            ];
+
+            // Default Owners & Agents to Offers/Leads if they haven't explicitly toggled
+            const activeSubTab = state.dealRoomSubTab;
 
             return `
-                <div class="p-4 space-y-4">
-                    <!-- Sub-tabs: Live Deal Tracker vs Buyers & Offers -->
-                    <div class="grid grid-cols-2 gap-1.5 bg-white p-1 rounded-2xl border border-slate-200 shadow-2xs">
-                        <button onclick="setDealSubTab('active')" class="py-2 rounded-xl text-xs font-extrabold transition ${
-                            state.dealRoomSubTab === 'active' ? 'bg-slate-900 text-white' : 'text-slate-600'
-                        }">
-                            🔒 Active Deal Room
-                        </button>
-                        <button onclick="setDealSubTab('offers')" class="py-2 rounded-xl text-xs font-extrabold transition ${
-                            state.dealRoomSubTab === 'offers' ? 'bg-slate-900 text-white' : 'text-slate-600'
-                        }">
-                            🙋 Buyers & Offers (${state.incomingOffers.length})
-                        </button>
+                <div class="p-4 sm:p-6 lg:p-8 space-y-5">
+                    ${renderModeActivityHero()}
+
+                    <!-- Sub-tab Switcher: Active Deal vs Buyers & Offers -->
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-2xs">
+                            <button onclick="setDealSubTab('active')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer active:scale-95 ${
+                                activeSubTab === 'active' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
+                            }">🔒 Active Escrow Deal</button>
+                            <button onclick="setDealSubTab('offers')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer active:scale-95 ${
+                                activeSubTab === 'offers' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
+                            }">🙋 Buyers & Offers (${state.incomingOffers.length})</button>
+                        </div>
+
+                        <span class="text-xs sm:text-sm font-bold text-slate-500">
+                            Deal ID: <strong class="text-slate-800">${deal.propertyId}</strong>
+                        </span>
                     </div>
 
-                    ${state.dealRoomSubTab === 'offers' ? renderBuyersOffersView() : `
-                        <!-- 48-Hour Live Reservation Banner -->
-                        <div class="bg-amber-50 border border-amber-200 rounded-3xl p-3.5 flex items-center justify-between">
-                            <div>
-                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Reservation Lock Countdown</span>
-                                <p class="text-xs font-bold text-amber-950 mt-0.5">${deal.propertyTitle}</p>
-                            </div>
-                            <span id="deal-countdown" class="font-mono text-xs font-extrabold bg-white px-3 py-1.5 rounded-xl border border-amber-300 text-amber-950">
-                                ${formatTimer(deal.reservationSeconds)}
-                            </span>
-                        </div>
-
-                        <!-- 4-Step Transaction Progress Tracker -->
-                        <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-2xs space-y-4">
-                            <div class="flex items-center justify-between">
-                                <h2 class="text-sm font-extrabold text-slate-900">Protected Property Deal</h2>
-                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Step ${deal.step} of 5</span>
-                            </div>
-
-                            <!-- Step 1: Gate PIN Inspection Handshake -->
-                            <div class="p-3.5 rounded-2xl border ${deal.inspectionConfirmed ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'} space-y-2.5">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-extrabold text-slate-900">1. Physical Inspection Gate Handshake</span>
-                                    <span class="text-[11px] font-bold ${deal.inspectionConfirmed ? 'text-emerald-700' : 'text-amber-700'}">
-                                        ${deal.inspectionConfirmed ? '✓ Verified' : 'PIN: 4829'}
-                                    </span>
-                                </div>
-                                ${!deal.inspectionConfirmed ? `
-                                    <p class="text-[11px] text-slate-600">Enter 4-digit Gate PIN <strong>4829</strong> on site to prove attendance and lock Client Introduction Protection.</p>
-                                    <div class="flex gap-2">
-                                        <input id="deal-pin-input" type="text" maxlength="4" value="4829" class="w-24 bg-white border border-slate-300 rounded-xl px-3 py-2 text-center font-mono text-xs font-extrabold">
-                                        <button onclick="confirmDealGatePin()" class="flex-1 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Confirm Gate PIN</button>
-                                    </div>
-                                ` : `
-                                    <p class="text-[11px] text-emerald-800 font-semibold">✓ Attendance verified & Client Introduction Protection locked for Musa Danjuma.</p>
-                                `}
-                            </div>
-
-                            <!-- Step 2: Digital Deal Protection Agreement -->
-                            <div class="p-3.5 rounded-2xl border ${deal.agreementSigned ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'} space-y-2.5">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-extrabold text-slate-900">2. Deal Protection & Fee Split</span>
-                                    <span class="text-[11px] font-bold ${deal.agreementSigned ? 'text-emerald-700' : 'text-slate-500'}">
-                                        ${deal.agreementSigned ? '✓ Signed' : 'Pending'}
-                                    </span>
-                                </div>
-                                <div class="bg-white rounded-xl p-2.5 border border-slate-200/80 text-[11px] space-y-1">
-                                    <div class="flex justify-between"><span class="text-slate-500">Annual Rent:</span><span class="font-bold">${formatNaira(deal.rentAmount)}</span></div>
-                                    <div class="flex justify-between"><span class="text-slate-500">Agent Fee (10%):</span><span class="font-bold text-blue-700">${formatNaira(deal.agentFee)}</span></div>
-                                    <div class="flex justify-between"><span class="text-slate-500">Legal + Platform:</span><span class="font-bold">${formatNaira(deal.legalFee + deal.platformFee)}</span></div>
-                                    <div class="flex justify-between pt-1 border-t border-slate-100 font-extrabold text-slate-900">
-                                        <span>Total Regulated Escrow:</span><span>${formatNaira(totalEscrow)}</span>
-                                    </div>
-                                </div>
-                                ${!deal.agreementSigned ? `
-                                    <button onclick="signDealAgreement()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
-                                        Sign Deal Protection Agreement
-                                    </button>
-                                ` : ''}
-                            </div>
-
-                            <!-- Step 3 & 4: Fund Regulated Escrow & Confirm Key Handover -->
-                            <div class="p-3.5 rounded-2xl border ${deal.handoverConfirmed ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'} space-y-2.5">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-extrabold text-slate-900">3. Regulated Escrow & Key Handover</span>
-                                    <span class="text-[11px] font-bold ${deal.handoverConfirmed ? 'text-emerald-700' : deal.escrowFunded ? 'text-amber-700' : 'text-slate-500'}">
-                                        ${deal.handoverConfirmed ? '✓ Settled' : deal.escrowFunded ? 'Held in Escrow' : 'Unfunded'}
-                                    </span>
-                                </div>
-                                ${!deal.escrowFunded ? `
-                                    <button onclick="fundDealEscrow()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs">
-                                        Fund Regulated Escrow (${formatNaira(totalEscrow)})
-                                    </button>
-                                ` : !deal.handoverConfirmed ? `
-                                    <button onclick="confirmKeyHandover()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold pulse-emerald">
-                                        Confirm Key Handover & Release Split
-                                    </button>
-                                ` : `
-                                    <p class="text-[11px] text-emerald-800 font-bold">✓ Funds split automatically to Landlord & Agent in Trust Wallet.</p>
-                                `}
-                            </div>
-                        </div>
-
-                        <!-- Immutable Audit Log -->
-                        <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-2xs space-y-2">
-                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Immutable Audit Trail</h3>
-                            <div class="space-y-2">
-                                ${deal.auditTrail.map(log => `
-                                    <div class="flex items-start gap-2 text-[11px]">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+                    ${activeSubTab === 'offers' ? renderBuyersOffersView() : `
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+                            <!-- Left/Main 2 Columns: 5-Step Workspace -->
+                            <div class="lg:col-span-2 space-y-4">
+                                <!-- Property & 5-Step Progress Card -->
+                                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-2xs space-y-4">
+                                    <div class="flex flex-wrap items-start justify-between gap-2">
                                         <div>
-                                            <span class="font-bold text-slate-800">${log.event}</span>
-                                            <span class="text-slate-400 block text-[10px]">${log.time}</span>
+                                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Protected Property Deal</span>
+                                            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">${deal.propertyTitle}</h2>
+                                            <p class="text-xs sm:text-sm text-slate-500">${deal.location} · Annual Rent: <strong class="text-slate-800">${formatNaira(deal.rentAmount)}</strong></p>
                                         </div>
+                                        <span class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold ${
+                                            deal.step === 5 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                                        }">
+                                            Step ${deal.step} of 5
+                                        </span>
                                     </div>
-                                `).join('')}
+
+                                    <!-- 5-Step Tracker -->
+                                    <div class="grid grid-cols-5 gap-2 pt-1">
+                                        ${steps.map(s => {
+                                            const done = deal.step > s.num || (deal.step === 5 && s.num === 5);
+                                            const active = deal.step === s.num && deal.step < 5;
+                                            return `
+                                                <div class="text-center space-y-1.5">
+                                                    <div class="h-2.5 rounded-full ${
+                                                        done ? 'bg-emerald-500' : active ? 'bg-slate-900' : 'bg-slate-200'
+                                                    }"></div>
+                                                    <span class="block text-xs font-extrabold ${
+                                                        done ? 'text-emerald-700' : active ? 'text-slate-900' : 'text-slate-400'
+                                                    }">${s.num}. ${s.label}</span>
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+
+                                <!-- Step 1: Inspection Gate PIN -->
+                                <div class="bg-white rounded-3xl p-5 sm:p-6 border ${deal.inspectionConfirmed ? 'border-emerald-200' : 'border-slate-200'} shadow-2xs space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">1. Gate Handshake PIN (Locks Agent Credit)</h3>
+                                        <span class="text-xs sm:text-sm font-extrabold ${deal.inspectionConfirmed ? 'text-emerald-700' : 'text-amber-700'}">
+                                            ${deal.inspectionConfirmed ? '✓ Verified' : 'Required'}
+                                        </span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-600">Confirm physical viewing at the gate using PIN <strong class="font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-900">4829</strong> to prove attendance and lock Client Introduction Protection.</p>
+                                    ${!deal.inspectionConfirmed ? `
+                                        <div class="flex gap-2.5">
+                                            <input id="deal-pin-input" type="text" maxlength="4" value="4829" placeholder="Enter 4-digit PIN" class="w-36 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-center font-mono text-base font-extrabold">
+                                            <button onclick="confirmDealGatePin()" class="flex-1 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer">
+                                                Confirm Inspection PIN
+                                            </button>
+                                        </div>
+                                    ` : `
+                                        <p class="text-xs sm:text-sm font-bold text-emerald-700">✓ Inspection attendance verified & agent introduction protected.</p>
+                                    `}
+                                </div>
+
+                                <!-- Step 2: Digital Deal Protection Agreement -->
+                                <div class="bg-white rounded-3xl p-5 sm:p-6 border ${deal.agreementSigned ? 'border-emerald-200' : 'border-slate-200'} shadow-2xs space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">2. Digital Commission & Fee Agreement</h3>
+                                        <span class="text-xs sm:text-sm font-extrabold ${deal.agreementSigned ? 'text-emerald-700' : 'text-slate-500'}">
+                                            ${deal.agreementSigned ? '✓ Signed' : 'Step 2'}
+                                        </span>
+                                    </div>
+                                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-2 text-xs sm:text-sm">
+                                        <div class="flex justify-between"><span class="text-slate-600">Annual Rent (to Owner):</span><span class="font-extrabold text-slate-900">${formatNaira(deal.rentAmount)}</span></div>
+                                        <div class="flex justify-between"><span class="text-slate-600">Agent Fee (${deal.feePayer}):</span><span class="font-extrabold text-slate-900">${formatNaira(deal.agentFee)}</span></div>
+                                        <div class="flex justify-between"><span class="text-slate-600">Legal Documentation Fee:</span><span class="font-extrabold text-slate-900">${formatNaira(deal.legalFee)}</span></div>
+                                        <div class="flex justify-between"><span class="text-slate-600">Trusted Escrow Protection:</span><span class="font-extrabold text-slate-900">${formatNaira(deal.platformFee)}</span></div>
+                                        <div class="flex justify-between pt-2 border-t border-slate-200"><span class="font-extrabold text-slate-900">Total Protected Escrow:</span><span class="font-extrabold text-emerald-700">${formatNaira(totalEscrow)}</span></div>
+                                    </div>
+                                    ${!deal.agreementSigned ? `
+                                        <button onclick="signDealAgreement()" ${!deal.inspectionConfirmed ? 'disabled' : ''} class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+                                            deal.inspectionConfirmed ? 'bg-slate-900 hover:bg-slate-800 active:scale-95 text-white cursor-pointer' : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                        }">
+                                            ${deal.inspectionConfirmed ? 'Sign Deal Protection Agreement' : 'Complete Step 1 First'}
+                                        </button>
+                                    ` : `
+                                        <p class="text-xs sm:text-sm font-bold text-emerald-700">✓ Terms and fee splits signed by Owner, Agent, and Tenant.</p>
+                                    `}
+                                </div>
+
+                                <!-- Step 3 & 4: 48h Reservation, Regulated Escrow & Key Handover -->
+                                <div class="bg-white rounded-3xl p-5 sm:p-6 border ${deal.handoverConfirmed ? 'border-emerald-200' : 'border-slate-200'} shadow-2xs space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">3. 48-Hour Reservation & Escrow Settlement</h3>
+                                        <span id="deal-countdown" class="font-mono text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-900">
+                                            ${formatTimer(deal.reservationSeconds)}
+                                        </span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-600">Funds stay safely in regulated escrow until physical keys and possession are delivered.</p>
+
+                                    ${!deal.escrowFunded ? `
+                                        <button onclick="fundDealEscrow()" ${!deal.agreementSigned ? 'disabled' : ''} class="w-full py-3.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+                                            deal.agreementSigned ? 'bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shadow-xs cursor-pointer' : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                        }">
+                                            ${deal.agreementSigned ? `Fund Regulated Escrow (${formatNaira(totalEscrow)})` : 'Sign Agreement First'}
+                                        </button>
+                                    ` : !deal.handoverConfirmed ? `
+                                        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900 font-bold">
+                                            ✓ ${formatNaira(totalEscrow)} held safely in Regulated Escrow.
+                                        </div>
+                                        <button onclick="confirmKeyHandover()" class="w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer">
+                                            Confirm Key Handover & Release Payouts
+                                        </button>
+                                    ` : `
+                                        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900 font-extrabold">
+                                            ✓ Deal Completed! Owner and Agent payouts have been settled automatically.
+                                        </div>
+                                    `}
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Immutable Transaction Audit Trail -->
+                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-2xs space-y-3.5">
+                                <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-500">Immutable Transaction Record</h3>
+                                <div class="space-y-3.5">
+                                    ${deal.auditTrail.map(item => `
+                                        <div class="flex items-start gap-2.5 text-xs sm:text-sm border-l-2 border-emerald-500 pl-3 py-0.5">
+                                            <div>
+                                                <p class="font-bold text-slate-800">${item.event}</p>
+                                                <span class="text-xs text-slate-400">${item.time}</span>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
                             </div>
                         </div>
                     `}
                 </div>
             `;
+        }
+
+        function confirmDealGatePin() {
+            const val = (document.getElementById('deal-pin-input')?.value || '').trim();
+            if (val !== state.activeDeal.gatePin) {
+                toast('Incorrect Gate PIN. Enter 4829 to verify inspection.', 'danger');
+                return;
+            }
+            state.activeDeal.inspectionConfirmed = true;
+            state.activeDeal.step = Math.max(state.activeDeal.step, 2);
+            state.activeDeal.auditTrail.unshift({
+                time: 'Just now',
+                event: 'Gate PIN #4829 confirmed — Client Introduction Protection locked'
+            });
+            saveState();
+            renderAll();
+            toast('Inspection verified & agent introduction locked!', 'success');
+        }
+
+        function signDealAgreement() {
+            state.activeDeal.agreementSigned = true;
+            state.activeDeal.step = Math.max(state.activeDeal.step, 3);
+            state.activeDeal.auditTrail.unshift({
+                time: 'Just now',
+                event: 'Deal Protection Agreement signed digitally by both parties'
+            });
+            saveState();
+            renderAll();
+            toast('Deal Protection Agreement signed!', 'success');
+        }
+
+        function fundDealEscrow() {
+            const deal = state.activeDeal;
+            const totalEscrow = deal.rentAmount + deal.agentFee + deal.legalFee + deal.platformFee;
+            deal.escrowFunded = true;
+            deal.step = Math.max(deal.step, 4);
+            state.wallet.heldUntilSettlement += totalEscrow;
+            deal.auditTrail.unshift({
+                time: 'Just now',
+                event: `${formatNaira(totalEscrow)} deposited into Regulated Escrow`
+            });
+            saveState();
+            renderAll();
+            toast('Regulated Escrow funded! Ready for key handover.', 'success');
+        }
+
+        function confirmKeyHandover() {
+            const deal = state.activeDeal;
+            const totalEscrow = deal.rentAmount + deal.agentFee + deal.legalFee + deal.platformFee;
+            deal.handoverConfirmed = true;
+            deal.step = 5;
+            state.wallet.heldUntilSettlement = Math.max(0, state.wallet.heldUntilSettlement - totalEscrow);
+            if (state.userVerified) {
+                state.wallet.availableToWithdraw += deal.agentFee;
+            } else {
+                state.wallet.settledLocked += deal.agentFee;
+            }
+            deal.auditTrail.unshift({
+                time: 'Just now',
+                event: `Key handover confirmed — ${formatNaira(deal.rentAmount)} released to Owner & ${formatNaira(deal.agentFee)} to Agent`
+            });
+            saveState();
+            renderAll();
+            toast('Key handover confirmed! Escrow split automatically.', 'success');
         }
 
         function setDealSubTab(st) {
@@ -785,136 +1005,52 @@
 
         function renderBuyersOffersView() {
             return `
-                <div class="space-y-3">
-                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3">
-                        <p class="text-xs font-extrabold text-blue-950">🛡️ Commission & Client Introduction Protection</p>
-                        <p class="text-[11px] text-blue-800 mt-0.5">Buyer phone numbers unlock after escrow payment. Expired introduction records can be renewed before direct negotiation.</p>
+                <div class="space-y-4">
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
+                        <p class="text-xs sm:text-sm font-extrabold text-blue-950">🛡️ Commission & Client Introduction Protection</p>
+                        <p class="text-xs sm:text-sm text-blue-800 mt-1">Buyer phone numbers unlock after escrow payment. Expired introduction records can be renewed before direct negotiation.</p>
                     </div>
 
-                    ${state.incomingOffers.map(off => `
-                        <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-2xs space-y-3">
-                            <div class="flex items-start justify-between gap-2">
-                                <div>
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${off.propertyTitle}</span>
-                                    <h3 class="text-sm font-extrabold text-slate-900 mt-1">${off.buyerName} offers ${formatNaira(off.offerAmount)}</h3>
-                                    <p class="text-xs text-slate-500 mt-0.5">
-                                        ${off.phoneUnlocked ? `📞 ${off.phone}` : 'Phone unlocks after payment'} · ${off.note}
-                                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${state.incomingOffers.map(off => `
+                            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-2xs space-y-3.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700">${off.propertyTitle}</span>
+                                        <h3 class="text-base font-extrabold text-slate-900 mt-1.5">${off.buyerName} offers ${formatNaira(off.offerAmount)}</h3>
+                                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                                            ${off.phoneUnlocked ? `📞 ${off.phone}` : 'Phone unlocks after payment'} · ${off.note}
+                                        </p>
+                                    </div>
+                                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0 ${
+                                        off.introStatus === 'expired' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-800'
+                                    }">
+                                        Intro: ${off.introStatus}
+                                    </span>
                                 </div>
-                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${
-                                    off.introStatus === 'expired' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-800'
-                                }">
-                                    Intro: ${off.introStatus}
-                                </span>
-                            </div>
 
-                            <div class="flex items-center justify-between text-[11px] pt-2 border-t border-slate-100">
-                                <button onclick="logOfferMessage('${off.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 font-bold text-slate-700">
-                                    Messages (${off.messagesCount}) +
-                                </button>
-                                <div class="flex gap-1.5">
-                                    ${off.introStatus === 'expired' ? `
-                                        <button onclick="renewOfferIntro('${off.id}')" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold">
-                                            Renew Intro Lock
-                                        </button>
-                                    ` : ''}
-                                    <button onclick="acceptOfferEscrow('${off.id}')" class="px-3 py-1.5 rounded-xl ${
-                                        off.status === 'accepted' ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white'
-                                    } font-extrabold">
-                                        ${off.status === 'accepted' ? '✓ Accepted in Escrow' : 'Accept into Escrow'}
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm pt-3 border-t border-slate-100">
+                                    <button onclick="logOfferMessage('${off.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 font-bold text-slate-700 cursor-pointer transition">
+                                        Messages (${off.messagesCount}) +
                                     </button>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${off.introStatus === 'expired' ? `
+                                            <button onclick="renewOfferIntro('${off.id}')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-extrabold cursor-pointer transition">
+                                                Renew Intro Lock
+                                            </button>
+                                        ` : ''}
+                                        <button onclick="acceptOfferEscrow('${off.id}')" class="px-3.5 py-2 rounded-xl ${
+                                            off.status === 'accepted' ? 'bg-emerald-600 text-white' : 'bg-slate-900 hover:bg-slate-800 text-white'
+                                        } active:scale-95 font-extrabold cursor-pointer transition">
+                                            ${off.status === 'accepted' ? '✓ Accepted in Escrow' : 'Accept into Escrow'}
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    `).join('')}
+                        `).join('')}
+                    </div>
                 </div>
             `;
-        }
-
-        function confirmDealGatePin() {
-            const val = document.getElementById('deal-pin-input').value.trim();
-            if (val !== state.activeDeal.gatePin) {
-                toast('Invalid Gate PIN. Use 4829.', 'danger');
-                return;
-            }
-            state.activeDeal.inspectionConfirmed = true;
-            state.activeDeal.step = Math.max(state.activeDeal.step, 2);
-            state.activeDeal.auditTrail.unshift({ time: 'Just now', event: 'Physical inspection confirmed with Gate PIN #4829' });
-            saveState();
-            renderAll();
-            toast('Inspection verified & Client Introduction locked!', 'success');
-        }
-
-        function signDealAgreement() {
-            state.activeDeal.agreementSigned = true;
-            state.activeDeal.step = Math.max(state.activeDeal.step, 3);
-            state.activeDeal.auditTrail.unshift({ time: 'Just now', event: 'Deal Protection Agreement signed digitally' });
-            saveState();
-            renderAll();
-            toast('Deal Protection Agreement signed!', 'success');
-        }
-
-        function fundDealEscrow() {
-            const d = state.activeDeal;
-            const total = d.rentAmount + d.agentFee + d.legalFee + d.platformFee;
-            d.escrowFunded = true;
-            d.step = Math.max(d.step, 4);
-            state.wallet.heldUntilSettlement += total;
-            d.auditTrail.unshift({ time: 'Just now', event: `Regulated escrow funded (${formatNaira(total)})` });
-            saveState();
-            renderAll();
-            toast(`${formatNaira(total)} locked safely in Regulated Escrow!`, 'success');
-        }
-
-        function confirmKeyHandover() {
-            const d = state.activeDeal;
-            const total = d.rentAmount + d.agentFee + d.legalFee + d.platformFee;
-            d.handoverConfirmed = true;
-            d.step = 5;
-            state.wallet.heldUntilSettlement = Math.max(0, state.wallet.heldUntilSettlement - total);
-
-            // Split commission: if user is unverified, place in settledLocked until ID/bank check passes!
-            if (state.userVerified) {
-                state.wallet.availableToWithdraw += d.agentFee;
-            } else {
-                state.wallet.settledLocked += d.agentFee;
-            }
-
-            d.auditTrail.unshift({ time: 'Just now', event: `Key handover confirmed — ${formatNaira(d.agentFee)} commission settled` });
-            saveState();
-            renderAll();
-            toast(
-                state.userVerified
-                    ? `Handover complete! ${formatNaira(d.agentFee)} available to withdraw.`
-                    : `Handover complete! ${formatNaira(d.agentFee)} settled (complete ID verification to withdraw).`,
-                'success'
-            );
-        }
-
-        function renewOfferIntro(offId) {
-            const off = state.incomingOffers.find(o => o.id === offId);
-            if (!off) return;
-            off.introStatus = 'protected';
-            saveState();
-            renderAll();
-            toast(`Client introduction record renewed for ${off.buyerName}!`, 'success');
-        }
-
-        function acceptOfferEscrow(offId) {
-            const off = state.incomingOffers.find(o => o.id === offId);
-            if (!off) return;
-            off.status = 'accepted';
-            off.phoneUnlocked = true;
-            off.introStatus = 'protected';
-            const comm = Math.round(off.offerAmount * 0.05);
-            if (state.userVerified) {
-                state.wallet.availableToWithdraw += comm;
-            } else {
-                state.wallet.settledLocked += comm;
-            }
-            saveState();
-            renderAll();
-            toast(`Offer accepted into Escrow! ${off.buyerName}'s phone unlocked.`, 'success');
         }
 
         function logOfferMessage(offId) {
@@ -923,105 +1059,27 @@
             off.messagesCount += 1;
             saveState();
             renderAll();
-            toast('Deal Room message timestamped', 'dark');
+            toast(`Logged protected deal message with ${off.buyerName}`, 'dark');
         }
 
-        // ============================================================
-        // TAB 3: VERIFY (Property Verification Packs + VX Owner Codes)
-        // ============================================================
-        function renderVerifyTab() {
-            return `
-                <div class="p-4 space-y-4">
-                    <!-- Critical Rule Card -->
-                    <div class="bg-amber-50 border border-amber-200 rounded-3xl p-4 space-y-1">
-                        <h2 class="text-xs font-extrabold text-amber-950">🛡️ Property Verification Rule</h2>
-                        <p class="text-xs text-amber-800 leading-relaxed">
-                            A property is only shown as verified after the checks on its own report pass. Your own ID verification does not verify the property.
-                        </p>
-                    </div>
+        function renewOfferIntro(offId) {
+            const off = state.incomingOffers.find(o => o.id === offId);
+            if (!off) return;
+            off.introStatus = 'protected';
+            saveState();
+            renderAll();
+            toast('Client Introduction Protection renewed for 30 days!', 'success');
+        }
 
-                    <!-- Property Verification Queue -->
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Property Verification Reports</h3>
-                            <button onclick="openPostListingModal()" class="text-xs font-extrabold text-blue-600 hover:underline">+ Add Property</button>
-                        </div>
-
-                        ${state.properties.map(p => {
-                            const done = Math.max(0, 7 - p.missing.length);
-                            const pct = Math.round((done / 7) * 100);
-                            return `
-                                <div class="bg-white rounded-3xl p-4 border ${p.verified ? 'border-emerald-200' : 'border-slate-200'} shadow-2xs space-y-3">
-                                    <div class="flex items-start justify-between gap-2">
-                                        <div>
-                                            <h4 class="text-sm font-extrabold text-slate-900">${p.title}</h4>
-                                            <p class="text-[11px] text-slate-500">${p.intent} · ${formatNaira(p.price)} ${p.period}</p>
-                                        </div>
-                                        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${
-                                            p.verified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
-                                        }">
-                                            ${p.verified ? '✓ Verified' : `${done}/7 Checks`}
-                                        </span>
-                                    </div>
-
-                                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                                        <div class="h-full ${p.verified ? 'bg-emerald-500' : 'bg-amber-500'} transition-all" style="width:${pct}%"></div>
-                                    </div>
-
-                                    ${p.missing.length > 0 ? `
-                                        <p class="text-[11px] text-slate-600 leading-relaxed">
-                                            <strong class="text-slate-800">Missing:</strong> ${p.missing.join(', ')}
-                                        </p>
-                                    ` : `
-                                        <p class="text-[11px] font-bold text-emerald-700">✓ All property verification report checks passed</p>
-                                    `}
-
-                                    <button onclick="openVerifyPackModal('${p.id}')" class="w-full py-2.5 rounded-xl ${
-                                        p.verified ? 'bg-slate-100 text-slate-800' : 'bg-slate-900 text-white'
-                                    } text-xs font-extrabold transition">
-                                        ${p.verified ? 'Edit Verification Pack' : 'Verify this property'}
-                                    </button>
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
-
-                    <!-- Owner Authorization Code Generator (VX-XXXX) -->
-                    <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-2xs space-y-3">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <h3 class="text-sm font-extrabold text-slate-900">Owner Authorization Codes</h3>
-                                <p class="text-[11px] text-slate-500">Prevents unauthorized agents from listing properties</p>
-                            </div>
-                            <button onclick="generateNewAuthCode()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
-                                + Generate VX Code
-                            </button>
-                        </div>
-
-                        <div class="space-y-2">
-                            ${state.authorizations.map((a, idx) => `
-                                <div class="p-3 rounded-2xl border ${a.active ? 'bg-slate-50 border-slate-200' : 'bg-rose-50/50 border-rose-200'} flex items-center justify-between gap-2">
-                                    <div>
-                                        <div class="flex items-center gap-2">
-                                            <span class="font-mono text-xs font-extrabold text-slate-900">${a.code}</span>
-                                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${a.active ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
-                                                ${a.active ? 'Active' : 'Revoked'}
-                                            </span>
-                                        </div>
-                                        <p class="text-[11px] font-bold text-slate-700 mt-0.5">${a.property}</p>
-                                        <p class="text-[10px] text-slate-500">${a.commission} · ${a.exclusive ? 'Exclusive' : 'Non-exclusive'} · ${a.expires}</p>
-                                    </div>
-                                    <button onclick="toggleAuthCode(${idx})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold ${
-                                        a.active ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-800'
-                                    }">
-                                        ${a.active ? 'Revoke' : 'Restore'}
-                                    </button>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
+        function acceptOfferEscrow(offId) {
+            const off = state.incomingOffers.find(o => o.id === offId);
+            if (!off) return;
+            off.status = 'accepted';
+            off.phoneUnlocked = true;
+            off.introStatus = 'protected';
+            saveState();
+            renderAll();
+            toast(`Offer accepted! ${off.buyerName}'s phone number is now unlocked.`, 'success');
         }
 
         function generateNewAuthCode() {
@@ -1051,95 +1109,100 @@
         }
 
         // ============================================================
-        // TAB 4: TRUST WALLET (3-Tier Breakdown + Verification Gate)
+        // TAB 3: VERIFY (Property Verification Packs + VX Owner Codes)
         // ============================================================
-        function renderWalletTab() {
-            const w = state.wallet;
-            const v = state.userVerified;
-
+        function renderVerifyTab() {
             return `
-                <div class="p-4 space-y-4">
-                    <!-- 3-Tier Trusted Wallet Card -->
-                    <div class="bg-slate-900 text-white rounded-3xl p-5 shadow-lg space-y-4">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Your Trusted Wallet</span>
-                                <h2 class="text-2xl font-extrabold text-white mt-0.5">${formatNaira(getTotalWallet())}</h2>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${
-                                v ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                            }">
-                                ${v ? '✓ Withdrawals Unlocked' : 'ID Check Required'}
-                            </span>
-                        </div>
+                <div class="p-4 sm:p-6 lg:p-8 space-y-5">
+                    ${renderModeActivityHero()}
 
-                        <div class="space-y-2.5 pt-3 border-t border-slate-800 text-xs">
-                            <div class="flex items-center justify-between">
-                                <span class="text-slate-400">Held until settlement:</span>
-                                <span class="font-extrabold text-amber-400">${formatNaira(w.heldUntilSettlement)}</span>
-                            </div>
-                            <div class="flex items-center justify-between">
-                                <span class="text-slate-400">Settled but locked (verification incomplete):</span>
-                                <span class="font-extrabold text-rose-400">${formatNaira(w.settledLocked)}</span>
-                            </div>
-                            <div class="flex items-center justify-between pt-2 border-t border-slate-800">
-                                <span class="font-bold text-slate-200">Available to withdraw:</span>
-                                <span class="font-extrabold text-emerald-400 text-base">${formatNaira(w.availableToWithdraw)}</span>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2.5 pt-1">
-                            <button onclick="addDemoWalletFunds(1800000)" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-extrabold transition">
-                                + Add ₦1,800,000 (Demo)
-                            </button>
-                            ${v ? `
-                                <button onclick="withdrawFunds()" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
-                                    Withdraw Funds
-                                </button>
-                            ` : `
-                                <button onclick="completeWalletVerification()" class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
-                                    Complete verification
-                                </button>
-                            `}
-                        </div>
+                    <!-- Critical Rule Card -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-3xl p-4 sm:p-5 space-y-1">
+                        <h2 class="text-sm sm:text-base font-extrabold text-amber-950">🛡️ Property Verification Rule</h2>
+                        <p class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+                            A property is only shown as verified after the checks on its own report pass. Your own ID verification does not verify the property.
+                        </p>
                     </div>
 
-                    <!-- Withdrawal Lock Requirements -->
-                    ${!v ? `
-                        <div class="bg-amber-50 border border-amber-200 rounded-3xl p-4 space-y-2">
-                            <h3 class="text-xs font-extrabold text-amber-950">Withdrawals are locked until you complete:</h3>
-                            <ul class="text-xs text-amber-900 space-y-1.5 list-disc pl-4 font-medium">
-                                <li>Full name and photograph</li>
-                                <li>Verified phone number</li>
-                                <li>Government ID check (through a verification provider)</li>
-                                <li>Bank account in your verified name</li>
-                            </ul>
-                        </div>
-                    ` : `
-                        <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-4 flex items-center justify-between">
-                            <div>
-                                <p class="text-xs font-extrabold text-emerald-950">✓ Verified Payout Profile Active</p>
-                                <p class="text-[11px] text-emerald-800">${state.userProfile.name} · Bank Name Matched</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                        <!-- Property Verification Queue -->
+                        <div class="space-y-3.5">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-500">Property Verification Reports</h3>
+                                <button onclick="openPostListingModal()" class="text-xs sm:text-sm font-extrabold text-blue-600 hover:underline cursor-pointer">+ Add Property</button>
                             </div>
-                            <span class="text-xs font-extrabold text-emerald-700">96% Trust</span>
-                        </div>
-                    `}
 
-                    <!-- Trust & Reputation Breakdown -->
-                    <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-2xs space-y-3">
-                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Verified Transaction Reputation</h3>
-                        <div class="grid grid-cols-3 gap-2 text-center">
-                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
-                                <p class="text-lg font-extrabold text-slate-900">100%</p>
-                                <p class="text-[10px] font-bold text-slate-500">Attendance</p>
+                            ${state.properties.map(p => {
+                                const done = Math.max(0, 7 - p.missing.length);
+                                const pct = Math.round((done / 7) * 100);
+                                return `
+                                    <div class="bg-white rounded-3xl p-5 border ${p.verified ? 'border-emerald-200' : 'border-slate-200'} shadow-2xs space-y-3">
+                                        <div class="flex items-start justify-between gap-2">
+                                            <div>
+                                                <h4 class="text-base font-extrabold text-slate-900">${p.title}</h4>
+                                                <p class="text-xs sm:text-sm text-slate-500">${p.intent} · ${formatNaira(p.price)} ${p.period}</p>
+                                            </div>
+                                            <span class="text-xs font-extrabold px-3 py-1 rounded-full ${
+                                                p.verified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                                            }">
+                                                ${p.verified ? '✓ Verified' : `${done}/7 Checks`}
+                                            </span>
+                                        </div>
+
+                                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                            <div class="h-full ${p.verified ? 'bg-emerald-500' : 'bg-amber-500'} transition-all" style="width:${pct}%"></div>
+                                        </div>
+
+                                        ${p.missing.length > 0 ? `
+                                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                                <strong class="text-slate-800">Missing:</strong> ${p.missing.join(', ')}
+                                            </p>
+                                        ` : `
+                                            <p class="text-xs sm:text-sm font-bold text-emerald-700">✓ All property verification report checks passed</p>
+                                        `}
+
+                                        <button onclick="openVerifyPackModal('${p.id}')" class="w-full py-3 rounded-xl ${
+                                            p.verified ? 'bg-slate-100 hover:bg-slate-200 text-slate-800' : 'bg-slate-900 hover:bg-slate-800 text-white'
+                                        } active:scale-95 text-xs sm:text-sm font-extrabold transition cursor-pointer">
+                                            ${p.verified ? 'Edit Verification Pack' : 'Verify this property'}
+                                        </button>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <!-- Owner Authorization Code Generator (VX-XXXX) -->
+                        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-2xs space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-base font-extrabold text-slate-900">Owner Authorization Codes</h3>
+                                    <p class="text-xs sm:text-sm text-slate-500">Prevents unauthorized agents from listing properties</p>
+                                </div>
+                                <button onclick="generateNewAuthCode()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs sm:text-sm font-extrabold shrink-0 cursor-pointer transition">
+                                    + Generate VX Code
+                                </button>
                             </div>
-                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
-                                <p class="text-lg font-extrabold text-emerald-600">0</p>
-                                <p class="text-[10px] font-bold text-slate-500">Disputes</p>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
-                                <p class="text-lg font-extrabold text-blue-600">${state.userProfile.trustScore}%</p>
-                                <p class="text-[10px] font-bold text-slate-500">Trust Score</p>
+
+                            <div class="space-y-3">
+                                ${state.authorizations.map((a, idx) => `
+                                    <div class="p-4 rounded-2xl border ${a.active ? 'bg-slate-50 border-slate-200' : 'bg-rose-50/50 border-rose-200'} flex items-center justify-between gap-2">
+                                        <div>
+                                            <div class="flex items-center gap-2">
+                                                <span class="font-mono text-sm font-extrabold text-slate-900">${a.code}</span>
+                                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${a.active ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+                                                    ${a.active ? 'Active' : 'Revoked'}
+                                                </span>
+                                            </div>
+                                            <p class="text-sm font-bold text-slate-800 mt-1">${a.property}</p>
+                                            <p class="text-xs text-slate-500 mt-0.5">${a.commission} · ${a.exclusive ? 'Exclusive' : 'Non-exclusive'} · ${a.expires}</p>
+                                        </div>
+                                        <button onclick="toggleAuthCode(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer active:scale-95 transition ${
+                                            a.active ? 'bg-rose-100 hover:bg-rose-200 text-rose-700' : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-800'
+                                        }">
+                                            ${a.active ? 'Revoke' : 'Restore'}
+                                        </button>
+                                    </div>
+                                `).join('')}
                             </div>
                         </div>
                     </div>
@@ -1178,71 +1241,103 @@
         }
 
         // ============================================================
-        // MODALS (Trust Passport, Verify Pack, Apply to Rent, Post Listing)
+        // TAB 4: TRUST WALLET (3-Tier Breakdown + Verification Gate)
         // ============================================================
-        function openTrustPassportModal(propId) {
-            const p = state.properties.find(x => x.id === propId);
-            if (!p) return;
-            const cs = p.confirmationStatus;
-            const r = p.report;
+        function renderWalletTab() {
+            const w = state.wallet;
+            const v = state.userVerified;
 
-            openModal(`
-                <div class="space-y-4">
-                    <div class="flex items-start justify-between">
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-slate-900 text-emerald-400">Property Trust Passport</span>
-                            <h3 class="text-base font-extrabold text-slate-900 mt-1">${p.title}</h3>
-                        </div>
-                        <button onclick="closeModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">✕</button>
-                    </div>
-
-                    <!-- Confirmation Status Checklist -->
-                    <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2 text-xs">
-                        <p class="font-extrabold text-slate-900">Confirmation status</p>
-                        ${statusItem(cs.phoneVerified, 'Phone Verified', 'Phone number confirmed')}
-                        ${statusItem(cs.identityVerified, 'Identity Verified', 'Identity checked')}
-                        ${statusItem(cs.businessVerified, 'Business Verified', cs.businessVerified ? 'Business details checked' : 'Not applicable: individual lister')}
-                        ${statusItem(cs.propertyAuthorityVerified, 'Property Authority Verified', 'Evidence of permission to market the property checked')}
-                        ${statusItem(cs.transactionProtected, 'Transaction Protected', "Eligible transaction is covered by the platform's payment protection arrangement")}
-                    </div>
-
-                    <!-- Property Verification Report -->
-                    <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-1.5 text-xs">
-                        <p class="font-extrabold text-slate-900 mb-1">Property verification report</p>
-                        <div class="flex justify-between"><span class="text-slate-500">Lister identity:</span><span class="font-bold">${r.listerIdentity}</span></div>
-                        <div class="flex justify-between"><span class="text-slate-500">Property owner identity:</span><span class="font-bold">${r.ownerIdentity}</span></div>
-                        <div class="flex justify-between"><span class="text-slate-500">Marketing authority:</span><span class="font-bold">${r.marketingAuthority}</span></div>
-                        <div class="flex justify-between"><span class="text-slate-500">Registry search:</span><span class="font-bold">${r.registrySearch}</span></div>
-                        <div class="flex justify-between"><span class="text-slate-500">Physical verification:</span><span class="font-bold">${r.physicalVerification}</span></div>
-                        <div class="flex justify-between pt-2 border-t border-slate-100">
-                            <span class="font-bold text-slate-700">Overall:</span>
-                            <span class="font-extrabold ${p.verified ? 'text-emerald-700' : 'text-amber-700'}">${r.overall}</span>
-                        </div>
-                    </div>
-
-                    <!-- Risk Check -->
-                    <div class="bg-amber-50/70 rounded-2xl p-3.5 border border-amber-200 space-y-1 text-xs">
-                        <p class="font-extrabold text-amber-950">Risk check · Check carefully before paying</p>
-                        <p class="text-amber-900">${p.riskCheck.completedDeals === 0 ? '! No completed deals on here yet' : `✓ ${p.riskCheck.completedDeals} completed deals`}</p>
-                        <p class="text-amber-900">${p.riskCheck.similarListings ? '✓ Enough similar listings to check the price' : '! Not enough similar listings to check the price'}</p>
-                        <p class="text-amber-900">${p.riskCheck.mediaCount < 3 ? `! ${p.riskCheck.mediaCount} photo or video files` : `✓ ${p.riskCheck.mediaCount} photo or video files`}</p>
-                        <p class="text-emerald-700 font-bold">✓ ${p.riskCheck.reports} reports</p>
-                    </div>
-
-                    <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Close</button>
-                </div>
-            `);
-        }
-
-        function statusItem(ok, title, sub) {
             return `
-                <div class="flex items-start gap-2">
-                    <span class="w-4 h-4 rounded-full shrink-0 flex items-center justify-center text-[10px] font-extrabold mt-0.5 ${
-                        ok ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-600'
-                    }">${ok ? '✓' : '✗'}</span>
-                    <div>
-                        <p class="font-bold text-slate-900 leading-tight">${title}</p>
-                        <p class="text-[10px] text-slate-500">${sub}</p>
+                <div class="p-4 sm:p-6 lg:p-8 space-y-5">
+                    ${renderModeActivityHero()}
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+                        <!-- 3-Tier Trusted Wallet Card -->
+                        <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-lg space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Your Trusted Wallet</span>
+                                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">${formatNaira(getTotalWallet())}</h2>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-extrabold ${
+                                    v ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                                }">
+                                    ${v ? '✓ Withdrawals Unlocked' : 'ID Check Required'}
+                                </span>
+                            </div>
+
+                            <div class="space-y-3 pt-3 border-t border-slate-800 text-xs sm:text-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-300">Held until settlement:</span>
+                                    <span class="font-extrabold text-amber-400">${formatNaira(w.heldUntilSettlement)}</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-300">Settled but locked (verification incomplete):</span>
+                                    <span class="font-extrabold text-rose-400">${formatNaira(w.settledLocked)}</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-2.5 border-t border-slate-800">
+                                    <span class="font-bold text-slate-100">Available to withdraw:</span>
+                                    <span class="font-extrabold text-emerald-400 text-lg sm:text-xl">${formatNaira(w.availableToWithdraw)}</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                                <button onclick="addDemoWalletFunds(1800000)" class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer">
+                                    + Add ₦1,800,000 (Demo)
+                                </button>
+                                ${v ? `
+                                    <button onclick="withdrawFunds()" class="py-3 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 text-xs sm:text-sm font-extrabold transition cursor-pointer">
+                                        Withdraw Funds
+                                    </button>
+                                ` : `
+                                    <button onclick="completeWalletVerification()" class="py-3 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 text-xs sm:text-sm font-extrabold transition cursor-pointer">
+                                        Complete verification
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Withdrawal Lock Requirements + Reputation -->
+                        <div class="space-y-4">
+                            ${!v ? `
+                                <div class="bg-amber-50 border border-amber-200 rounded-3xl p-5 space-y-2.5">
+                                    <h3 class="text-sm sm:text-base font-extrabold text-amber-950">Withdrawals are locked until you complete:</h3>
+                                    <ul class="text-xs sm:text-sm text-amber-900 space-y-1.5 list-disc pl-5 font-medium">
+                                        <li>Full name and photograph</li>
+                                        <li>Verified phone number</li>
+                                        <li>Government ID check (through a verification provider)</li>
+                                        <li>Bank account in your verified name</li>
+                                    </ul>
+                                </div>
+                            ` : `
+                                <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-5 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm sm:text-base font-extrabold text-emerald-950">✓ Verified Payout Profile Active</p>
+                                        <p class="text-xs sm:text-sm text-emerald-800">${state.userProfile.name} · Bank Name Matched</p>
+                                    </div>
+                                    <span class="text-sm font-extrabold text-emerald-700">96% Trust</span>
+                                </div>
+                            `}
+
+                            <!-- Trust & Reputation Breakdown -->
+                            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-2xs space-y-3">
+                                <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-500">Verified Transaction Reputation</h3>
+                                <div class="grid grid-cols-3 gap-3 text-center">
+                                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                        <p class="text-xl sm:text-2xl font-extrabold text-slate-900">100%</p>
+                                        <p class="text-xs font-bold text-slate-500 mt-0.5">Attendance</p>
+                                    </div>
+                                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                        <p class="text-xl sm:text-2xl font-extrabold text-emerald-600">0</p>
+                                        <p class="text-xs font-bold text-slate-500 mt-0.5">Disputes</p>
+                                    </div>
+                                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                        <p class="text-xl sm:text-2xl font-extrabold text-blue-600">${state.userProfile.trustScore}%</p>
+                                        <p class="text-xs font-bold text-slate-500 mt-0.5">Trust Score</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             `;
@@ -1381,6 +1476,84 @@
             closeModal();
             renderAll();
             toast(p.verified ? `${p.title} is now Verified!` : `Saved (${missing.length} checks remaining).`, p.verified ? 'success' : 'dark');
+        }
+
+        function openPassportModal(propId) {
+            const p = state.properties.find(x => x.id === propId);
+            if (!p) return;
+            const cs = p.confirmationStatus;
+            const rep = p.report;
+            const rc = p.riskCheck;
+
+            const checkRow = (ok, label, desc) => `
+                <div class="flex items-start gap-2.5 py-2 border-b border-slate-100 last:border-0">
+                    <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-extrabold shrink-0 mt-0.5 ${
+                        ok ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-600'
+                    }">${ok ? '✓' : '✗'}</span>
+                    <div>
+                        <p class="text-xs font-extrabold text-slate-900">${label}</p>
+                        <p class="text-[11px] text-slate-500">${desc}</p>
+                    </div>
+                </div>
+            `;
+
+            openModal(`
+                <div class="space-y-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-600">Property Trust Passport</span>
+                            <h3 class="text-base font-extrabold text-slate-900">${p.title}</h3>
+                        </div>
+                        <button onclick="closeModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">✕</button>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
+                        <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Confirmation status</h4>
+                        ${checkRow(cs.phoneVerified, 'Phone Verified', 'Phone number confirmed')}
+                        ${checkRow(cs.identityVerified, 'Identity Verified', 'Government ID checked')}
+                        ${checkRow(cs.businessVerified, 'Business Verified', cs.businessVerified ? 'CAC & agency details checked' : 'Individual lister')}
+                        ${checkRow(cs.propertyAuthorityVerified, 'Property Authority Verified', 'Permission to market property checked')}
+                        ${checkRow(cs.transactionProtected, 'Transaction Protected', 'Covered by Trusted escrow arrangement')}
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-1.5 text-xs">
+                        <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Property verification report</h4>
+                        <div class="flex justify-between"><span class="text-slate-500">Lister identity:</span><span class="font-bold text-slate-900">${rep.listerIdentity}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Property owner identity:</span><span class="font-bold text-slate-900">${rep.ownerIdentity}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Marketing authority:</span><span class="font-bold text-slate-900">${rep.marketingAuthority}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Registry search:</span><span class="font-bold text-slate-900">${rep.registrySearch}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Physical verification:</span><span class="font-bold text-slate-900">${rep.physicalVerification}</span></div>
+                        <div class="flex justify-between pt-1.5 border-t border-slate-100">
+                            <span class="font-bold text-slate-700">Overall status:</span>
+                            <span class="font-extrabold ${p.verified ? 'text-emerald-700' : 'text-amber-700'}">${rep.overall}</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50/70 rounded-2xl p-3.5 border border-amber-200 space-y-1 text-xs">
+                        <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900">Risk check · Check carefully before paying</h4>
+                        <p class="text-slate-700">${rc.completedDeals > 0 ? `✓ ${rc.completedDeals} completed deals on Trusted` : '! No completed deals on Trusted yet'}</p>
+                        <p class="text-slate-700">${rc.similarListings ? '✓ Price matches similar listings in area' : '! Not enough similar listings to check the price'}</p>
+                        <p class="text-slate-700">${rc.mediaCount >= 3 ? `✓ ${rc.mediaCount} photo/video files verified` : `! ${rc.mediaCount} photo or video files`}</p>
+                        <p class="text-emerald-800 font-bold">✓ ${rc.reports} reports</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="reportListing('${p.id}')" class="py-2.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-extrabold">Report listing</button>
+                        <button onclick="closeModal()" class="py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Close</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function reportListing(propId) {
+            const p = state.properties.find(x => x.id === propId);
+            if (p) {
+                p.riskCheck.reports += 1;
+                saveState();
+            }
+            closeModal();
+            renderAll();
+            toast('Report logged for Trusted compliance review.', 'warning');
         }
 
         function openApplyModal(propId) {
